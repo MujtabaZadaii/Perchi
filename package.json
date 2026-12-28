@@ -1,0 +1,63 @@
+{
+  "name": "whatsapp-order-rescue",
+  "version": "1.0.0",
+  "description": "Free, offline-first order book for WhatsApp sellers. Parses English and Roman Urdu orders locally with zero API, flags duplicate payment screenshots via SHA-256 and TID, and stores data only on your device.",
+  "license": "MIT",
+  "author": "MujtabaZadaii <https://github.com/MujtabaZadaii>",
+  "homepage": "https://mujtabazadaii.github.io/Perchi/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MujtabaZadaii/Perchi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MujtabaZadaii/Perchi/issues"
+  },
+  "keywords": [
+    "whatsapp",
+    "order-book",
+    "parchi",
+    "roman-urdu",
+    "cod",
+    "pakistan",
+    "jazzcash",
+    "easypaisa",
+    "angular",
+    "local-first",
+    "offline-first",
+    "on-device-ai"
+  ],
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
+    "format:check": "prettier --check \"src/**/*.{ts,html,css}\""
+  },
+  "private": true,
+  "packageManager": "npm@10.9.4",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@fontsource-variable/archivo": "^6.0.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}

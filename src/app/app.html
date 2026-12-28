@@ -1,0 +1,289 @@
+<header class="nav">
+  <span class="wordmark">Parchi</span>
+  <button class="nav-add" type="button" (click)="focusPaste()">Add order</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Orders tab gone.<br />Order book stays.</h1>
+    <p class="sub">
+      Paste a chat order; it becomes a book entry. No WhatsApp connection. Data stays on this
+      device.
+    </p>
+
+    <div class="panel">
+      <label class="visually-hidden" for="paste">Paste the customer's message</label>
+      <textarea
+        id="paste"
+        rows="3"
+        [ngModel]="paste()"
+        (ngModelChange)="paste.set($event)"
+        placeholder="Paste the customer's message. English or Roman Urdu both work"
+      ></textarea>
+
+      @if (paste().trim()) {
+        <div class="draft" aria-live="polite">
+          <p class="draft-main">
+            <span [class.not-found]="!draft().name">{{ draft().name || 'Name not found' }}</span>
+            <span aria-hidden="true"> · </span>
+            <span class="num" [class.not-found]="!draft().amount">{{
+              draft().amount ? fmt(draft().amount) : 'amount not found'
+            }}</span>
+          </p>
+          <p class="draft-meta">{{ draftMeta() }}</p>
+        </div>
+      }
+
+      <p class="ai-line" role="status">
+        <span>{{ aiStatus() }}</span>
+        @if (aiAction()) {
+          <button class="ai-action" type="button" [disabled]="aiBusy()" (click)="downloadAi()">
+            {{ aiActionLabel() }}
+          </button>
+        }
+      </p>
+
+      <button class="add" type="button" (click)="addDraft()">Add to order book</button>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-label="Order book">
+    <div class="totals">
+      <p class="num">
+        Today · {{ fmt(totals().todayTotal) }} · {{ fmt(totals().codPending) }} COD due
+      </p>
+      <p class="totals-actions">
+        <button type="button" (click)="exportCsv()">Export CSV</button>
+      </p>
+    </div>
+
+    <div class="filters">
+      <nav aria-label="Status filter">
+        <button type="button" [class.active]="filter() === 'all'" (click)="filter.set('all')">
+          All <span class="num">{{ counts().all }}</span>
+        </button>
+        <button type="button" [class.active]="filter() === 'new'" (click)="filter.set('new')">
+          New <span class="num">{{ counts().new }}</span>
+        </button>
+        <button
+          type="button"
+          [class.active]="filter() === 'confirmed'"
+          (click)="filter.set('confirmed')"
+        >
+          Confirmed <span class="num">{{ counts().confirmed }}</span>
+        </button>
+        <button
+          type="button"
+          [class.active]="filter() === 'dispatched'"
+          (click)="filter.set('dispatched')"
+        >
+          Dispatched <span class="num">{{ counts().dispatched }}</span>
+        </button>
+        <button
+          type="button"
+          [class.active]="filter() === 'delivered'"
+          (click)="filter.set('delivered')"
+        >
+          Delivered <span class="num">{{ counts().delivered }}</span>
+        </button>
+        <button
+          type="button"
+          [class.active]="filter() === 'returned'"
+          (click)="filter.set('returned')"
+        >
+          Returned <span class="num">{{ counts().returned }}</span>
+        </button>
+      </nav>
+      <label class="search">
+        <span class="visually-hidden">Search orders</span>
+        <input
+          type="search"
+          placeholder="Search name, phone, city, item"
+          [ngModel]="search()"
+          (ngModelChange)="search.set($event)"
+        />
+      </label>
+    </div>
+
+    @if (notice()) {
+      <p class="notice" role="status">
+        {{ notice() }}
+        @if (canUndo()) {
+          <button type="button" (click)="undo()">Undo</button>
+        }
+      </p>
+    }
+
+    <div class="rows">
+      @for (o of visible(); track o.id) {
+        <article class="row" [class.just-added]="justAddedId() === o.id">
+          <button
+            class="row-main"
+            type="button"
+            [attr.aria-expanded]="selectedId() === o.id"
+            (click)="toggleSelect(o)"
+          >
+            <span class="row-who"
+              >{{ o.name }}
+              <span class="row-item"
+                >· {{ o.items }}
+                @if (o.qty > 1) {
+                  <span class="num">{{ ' ×' + o.qty }}</span>
+                }
+              </span></span
+            >
+            <span class="row-amount num">{{ fmt(o.amount) }}</span>
+            <span class="status"
+              ><i class="dot dot-{{ o.status }}" aria-hidden="true"></i
+              >{{ statusLabel(o.status) }}</span
+            >
+          </button>
+
+          @if (selectedId() === o.id) {
+            <div class="detail">
+              <div class="detail-grid">
+                <label class="field"
+                  ><span>Name</span
+                  ><input [ngModel]="o.name" (ngModelChange)="updateField(o, 'name', $event)"
+                /></label>
+                <label class="field"
+                  ><span>Phone</span
+                  ><input
+                    class="num"
+                    [ngModel]="o.phone"
+                    (ngModelChange)="updateField(o, 'phone', $event)"
+                /></label>
+                <label class="field"
+                  ><span>City</span
+                  ><input [ngModel]="o.city" (ngModelChange)="updateField(o, 'city', $event)"
+                /></label>
+                <label class="field"
+                  ><span>Address</span
+                  ><input [ngModel]="o.address" (ngModelChange)="updateField(o, 'address', $event)"
+                /></label>
+                <label class="field"
+                  ><span>Item</span
+                  ><input [ngModel]="o.items" (ngModelChange)="updateField(o, 'items', $event)"
+                /></label>
+                <label class="field"
+                  ><span>Quantity</span
+                  ><input
+                    class="num"
+                    inputmode="numeric"
+                    [ngModel]="o.qty"
+                    (ngModelChange)="updateField(o, 'qty', '' + $event)"
+                /></label>
+                <label class="field"
+                  ><span>Total (Rs)</span
+                  ><input
+                    class="num"
+                    inputmode="numeric"
+                    [ngModel]="o.amount"
+                    (ngModelChange)="updateField(o, 'amount', '' + $event)"
+                /></label>
+                <label class="field"
+                  ><span>Advance received (Rs)</span
+                  ><input
+                    class="num"
+                    inputmode="numeric"
+                    [ngModel]="o.advance"
+                    (ngModelChange)="updateField(o, 'advance', '' + $event)"
+                /></label>
+                <label class="field field-wide"
+                  ><span>Payment TID (JazzCash / Easypaisa)</span>
+                  <input
+                    class="num"
+                    placeholder="Enter the TID to check for duplicates"
+                    [ngModel]="o.tid"
+                    (ngModelChange)="updateField(o, 'tid', $event)"
+                /></label>
+              </div>
+
+              @for (w of dupWarnings(); track w.message) {
+                <p class="dup" role="alert">
+                  <i class="dot dot-returned" aria-hidden="true"></i
+                  ><strong>{{ w.message }}</strong>
+                </p>
+              }
+
+              <p class="shot-line">
+                <label class="text-btn"
+                  >Check payment screenshot
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="visually-hidden"
+                    (change)="onScreenshot(o, $event)"
+                  />
+                </label>
+                @if (o.shotHash) {
+                  <span class="hash-note">Screenshot hash saved · image not stored</span>
+                }
+              </p>
+              <p class="honest">
+                A screenshot is not payment. Parchi only remembers if this screenshot or TID was
+                used on another order. Check the money in your own wallet. An edited screenshot can
+                evade the exact-file hash; the TID is the real identifier.
+              </p>
+
+              <div class="status-row" role="group" aria-label="Change status">
+                <button
+                  type="button"
+                  [class.active]="o.status === 'new'"
+                  (click)="setStatus(o, 'new')"
+                >
+                  <i class="dot dot-new" aria-hidden="true"></i>New
+                </button>
+                <button
+                  type="button"
+                  [class.active]="o.status === 'confirmed'"
+                  (click)="setStatus(o, 'confirmed')"
+                >
+                  <i class="dot dot-confirmed" aria-hidden="true"></i>Confirmed
+                </button>
+                <button
+                  type="button"
+                  [class.active]="o.status === 'dispatched'"
+                  (click)="setStatus(o, 'dispatched')"
+                >
+                  <i class="dot dot-dispatched" aria-hidden="true"></i>Dispatched
+                </button>
+                <button
+                  type="button"
+                  [class.active]="o.status === 'delivered'"
+                  (click)="setStatus(o, 'delivered')"
+                >
+                  <i class="dot dot-delivered" aria-hidden="true"></i>Delivered
+                </button>
+                <button
+                  type="button"
+                  [class.active]="o.status === 'returned'"
+                  (click)="setStatus(o, 'returned')"
+                >
+                  <i class="dot dot-returned" aria-hidden="true"></i>Returned
+                </button>
+                <button type="button" class="delete" (click)="remove(o)">Delete</button>
+              </div>
+            </div>
+          }
+        </article>
+      } @empty {
+        <p class="empty">
+          {{
+            orders().length
+              ? 'No orders in this view.'
+              : 'No orders yet. Paste a chat message above to add the first one.'
+          }}
+        </p>
+      }
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Free while testing. Your book lives in this browser only. Export the CSV as your backup.</p>
+  <p>
+    Parchi is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta. WhatsApp is a
+    trademark of Meta Platforms, Inc.
+  </p>
+</footer>

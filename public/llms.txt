@@ -1,0 +1,19 @@
+# Parchi
+
+> Free, offline-first, local-only order book web app for WhatsApp sellers. Paste a customer order in English or Roman Urdu and convert it into a structured order book entry with no WhatsApp API, no account, and no cloud database.
+
+## Key Links
+- [Live App](https://mujtabazadaii.github.io/Perchi/)
+- [Source Code](https://github.com/MujtabaZadaii/Perchi)
+- [Security Policy](https://github.com/MujtabaZadaii/Perchi/blob/main/SECURITY.md)
+- [License (MIT)](https://github.com/MujtabaZadaii/Perchi/blob/main/LICENSE)
+
+## Core Facts
+- Rules-first parser (`src/app/order.ts`) runs instantaneously and offline on every device.
+- Understands English and Roman Urdu orders, common spelling typos, Pakistani mobile numbers (`+92`, `0092`, `03xx`), 29 Pakistani cities plus aliases (`khi`, `lhr`, `isb`, `pindi`, `rwp`, `fsd`), and Roman Urdu amount grammar (`hazar`, `lakh`, `sau`, `dedh`, `dhai`, `sawa`, `paune`, `saade`, `bayana`, `baqi`).
+- Anti-guessing design: missing fields stay blank and are flagged rather than fabricated.
+- Duplicate payment check: compares JazzCash/Easypaisa TIDs and client-side SHA-256 hashes of payment screenshots without storing images.
+- Data storage: browser `localStorage` only, with UTF-8 BOM CSV export as backup.
+- Optional on-device AI (`src/app/ai-assist.ts`): Chrome Prompt API (Gemini Nano) when present, or explicit user opt-in Transformers.js (`Qwen3-0.6B-ONNX`, `q4f16`, WebGPU). No hosted API, no API key, and every AI-suggested field is validated against the customer's original message before merging.
+- Trademark note: Parchi is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta Platforms, Inc.
+

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="390" viewBox="0 0 1200 390"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Parchi: Order book for WhatsApp sellers</title>
+  <desc id="desc">Paste a chat order in English or Roman Urdu and Parchi converts it into a structured local order book entry with zero WhatsApp API and zero guessing.</desc>
+
+  <!-- Cold porcelain ledger canvas matching src/styles.css -->
+  <rect width="1200" height="390" rx="24" fill="#e9ebe6"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="388.5" rx="23.25" fill="none" stroke="#c9ccc2" stroke-width="1.5"/>
+
+  <!-- Left column: Identity + value -->
+  <g transform="translate(56 50)">
+    <!-- Brand mark from public/favicon.svg -->
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#12140f"/>
+    <path d="M15.1 34.4V9.6h8.5a7.4 7.4 0 0 1 0 14.8h-8.5" fill="none" stroke="#f4f5f1" stroke-width="4.4"/>
+    <rect x="15.1" y="29.4" width="13.8" height="4.4" fill="#b8e62e"/>
+
+    <text x="58" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#5a5e55" letter-spacing="0.06em">LOCAL-FIRST · NO WHATSAPP API</text>
+    <text x="58" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#12140f">English + Roman Urdu</text>
+
+    <!-- Display name & promise -->
+    <text x="0" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="84" font-weight="700" fill="#12140f" letter-spacing="-0.04em">Parchi</text>
+
+    <text x="0" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="25" font-weight="500" fill="#12140f" letter-spacing="-0.02em">Orders tab gone. Order book stays.</text>
+    <text x="0" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="18" fill="#5a5e55">Paste a customer chat order. Get a clean entry,</text>
+    <text x="0" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="18" fill="#5a5e55">COD totals, and duplicate payment checks.</text>
+
+    <!-- Compact metadata strip -->
+    <g transform="translate(0 272)">
+      <rect x="0" y="0" width="130" height="32" rx="16" fill="#f4f5f1" stroke="#c9ccc2" stroke-width="1"/>
+      <circle cx="16" cy="16" r="4" fill="#1e6b3a"/>
+      <text x="27" y="20.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#12140f">Offline rules</text>
+
+      <rect x="142" y="0" width="152" height="32" rx="16" fill="#f4f5f1" stroke="#c9ccc2" stroke-width="1"/>
+      <circle cx="158" cy="16" r="4" fill="#8a5a00"/>
+      <text x="169" y="20.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#12140f">Zero guessing</text>
+
+      <rect x="306" y="0" width="146" height="32" rx="16" fill="#f4f5f1" stroke="#c9ccc2" stroke-width="1"/>
+      <circle cx="322" cy="16" r="4" fill="#b3261e"/>
+      <text x="333" y="20.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#12140f">SHA-256 + TID</text>
+    </g>
+  </g>
+
+  <!-- Right column: Live parsed parchi specimen -->
+  <g transform="translate(626 44)">
+    <!-- Inset surface panel mirroring .panel in src/app/app.css -->
+    <rect x="0" y="0" width="518" height="302" rx="20" fill="#f4f5f1" stroke="#c9ccc2" stroke-width="1.2"/>
+
+    <!-- Input chat message -->
+    <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#5a5e55" letter-spacing="0.06em">PASTED CHAT MESSAGE</text>
+    <text x="28" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="16" fill="#12140f">"hello mera naam mujtaba hai aur mujhe kurta</text>
+    <text x="28" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="16" fill="#12140f">chaiye 2000 hazar ka cod pe hosue hai e65</text>
+    <text x="28" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="16" fill="#12140f">karachi"</text>
+
+    <!-- Ledger hairline -->
+    <line x1="28" y1="136" x2="490" y2="136" stroke="#c9ccc2" stroke-width="1"/>
+
+    <!-- Parsed draft output -->
+    <text x="28" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#5a5e55" letter-spacing="0.06em">PARSED PARCHI DRAFT</text>
+    <text x="28" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="30" font-weight="700" fill="#12140f" letter-spacing="-0.025em">Mujtaba</text>
+    <text x="490" y="204" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="700" fill="#12140f">Rs 2,000</text>
+
+    <text x="28" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15" fill="#5a5e55">kurta · house E65 · Karachi · COD</text>
+
+    <!-- Missing field honesty pill + primary chartreuse action pill -->
+    <rect x="28" y="250" width="194" height="32" rx="16" fill="#e9ebe6"/>
+    <circle cx="44" cy="266" r="4" fill="#8a5a00"/>
+    <text x="55" y="270.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#12140f">phone: not found</text>
+
+    <rect x="330" y="246" width="160" height="38" rx="19" fill="#b8e62e"/>
+    <text x="410" y="270" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700" fill="#12140f">Add to book</text>
+  </g>
+</svg>
+

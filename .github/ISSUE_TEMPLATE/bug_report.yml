@@ -1,0 +1,41 @@
+name: Bug Report
+description: Report a parsing error, duplicate-check issue, or UI bug.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly. Do NOT paste real customer phone numbers or home addresses; use synthetic examples like 0300 0000001.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Example message or steps to reproduce
+      placeholder: |
+        Input: "mera naam Ali hai, kurta chahiye 2000 hazar ka..."
+        Expected: amount 2000
+        Actual: ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Rule parser (order.ts)
+        - On-device AI assist (ai-assist.ts)
+        - Duplicate screenshot / TID check
+        - Order book / CSV export
+        - UI / mobile layout
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 138 on Android / Desktop Windows 11
+

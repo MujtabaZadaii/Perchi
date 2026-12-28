@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="236" viewBox="0 0 1200 236"
+     role="img" aria-labelledby="title desc">
+  <title id="title">How Parchi works</title>
+  <desc id="desc">Four-step local-first pipeline: paste a chat message, parse instantly with offline rules, optionally fill gaps with on-device AI validated against the original text, and save to the browser order book with duplicate payment checks.</desc>
+
+  <rect width="1200" height="236" rx="20" fill="#f4f5f1" stroke="#c9ccc2" stroke-width="1.2"/>
+
+  <!-- Step 1 -->
+  <g transform="translate(36 32)">
+    <rect width="248" height="172" rx="14" fill="#e9ebe6"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#5a5e55">01 · INPUT</text>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="700" fill="#12140f">Paste message</text>
+    <text x="20" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15" fill="#5a5e55">Copy any English or</text>
+    <text x="20" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15" fill="#5a5e55">Roman Urdu order chat.</text>
+    <text x="20" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#12140f">No WhatsApp login</text>
+  </g>
+
+  <!-- Connector 1 -->
+  <path d="M294 118h18m-6-6 6 6-6 6" fill="none" stroke="#12140f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(322 32)">
+    <rect width="248" height="172" rx="14" fill="#e9ebe6"/>
+    <circle cx="222" cy="29" r="5" fill="#1e6b3a"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#5a5e55">02 · RULES FIRST</text>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="700" fill="#12140f">Instant parse</text>
+    <text x="20" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15" fill="#5a5e55">Typo fixes, 29 cities,</text>
+    <text x="20" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15" fill="#5a5e55">hazar/lakh/bayana math.</text>
+    <text x="20" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#12140f">100% offline · order.ts</text>
+  </g>
+
+  <!-- Connector 2 -->
+  <path d="M580 118h18m-6-6 6 6-6 6" fill="none" stroke="#12140f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(608 32)">
+    <rect width="248" height="172" rx="14" fill="#e9ebe6"/>
+    <circle cx="222" cy="29" r="5" fill="#8a5a00"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#5a5e55">03 · OPTIONAL AI</text>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="700" fill="#12140f">Fill gaps safely</text>
+    <text x="20" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15" fill="#5a5e55">On-device Gemini Nano</text>
+    <text x="20" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15" fill="#5a5e55">or Qwen3-0.6B (opt-in).</text>
+    <text x="20" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#12140f">Validated vs source text</text>
+  </g>
+
+  <!-- Connector 3 -->
+  <path d="M866 118h18m-6-6 6 6-6 6" fill="none" stroke="#12140f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(894 32)">
+    <rect width="270" height="172" rx="14" fill="#12140f"/>
+    <rect x="20" y="142" width="66" height="5" rx="2.5" fill="#b8e62e"/>
+    <circle cx="244" cy="29" r="5" fill="#b3261e"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#c9ccc2">04 · LOCAL BOOK</text>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="700" fill="#f4f5f1">Track &amp; guard</text>
+    <text x="20" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15" fill="#c9ccc2">Statuses, COD totals,</text>
+    <text x="20" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="15" fill="#c9ccc2">TID + SHA-256 checks.</text>
+    <text x="100" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#f4f5f1">localStorage + CSV</text>
+  </g>
+</svg>
+

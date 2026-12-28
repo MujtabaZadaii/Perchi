@@ -1,0 +1,20 @@
+name: Feature Request
+description: Suggest an improvement to Parchi (for example, Roman Urdu phrasing, export format, or workflow).
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the seller workflow problem you hit.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how it should work while keeping data local-only on the device.
+    validations:
+      required: true
+
